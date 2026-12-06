@@ -1,0 +1,14 @@
+{
+  "name": "node-project-doctor",
+  "version": "1.0.0",
+  "description": "A zero-dependency CLI for checking Node.js project configuration and repository hygiene.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "bin": { "node-project-doctor": "./src/cli.js" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/audit.js && node --check src/cli.js"
+  },
+  "keywords": ["nodejs", "cli", "developer-tools", "project-audit", "diagnostics"],
+  "license": "MIT"
+}
