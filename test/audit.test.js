@@ -38,7 +38,7 @@ test("reports invalid package JSON without throwing", () => {
 
 test("passes a minimally healthy package configuration", () => {
   const root = fixture({
-    "package.json": JSON.stringify({ name: "sample-app", version: "1.2.3", engines: { node: ">=20" }, scripts: { test: "node --test" } }),
+    "package.json": JSON.stringify({ name: "sample-app", version: "1.2.3", engines: { node: ">=20" }, scripts: { test: "node --test", start: "node index.js" } }),
     ".gitignore": "node_modules/\n.env\n",
     "README.md": "# Sample",
     "LICENSE": "MIT",
