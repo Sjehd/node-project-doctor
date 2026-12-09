@@ -94,3 +94,18 @@ test("formats a readable report", () => {
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("does not treat npm-shrinkwrap and package-lock as competing lockfiles", () => {
+  const root = fixture({
+    "package.json": JSON.stringify({ name: "sample", version: "1.0.0", engines: { node: ">=20" }, scripts: { test: "node --test" }, dependencies: { example: "^1.0.0" } }),
+    ".gitignore": "node_modules/\\n.env\\n",
+    "package-lock.json": "{}",
+    "npm-shrinkwrap.json": "{}"
+  });
+  try {
+    const codes = auditProject(root).findings.map((item) => item.code);
+    assert.ok(!codes.includes("MULTIPLE_LOCKFILES"));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});

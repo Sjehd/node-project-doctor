@@ -57,7 +57,7 @@ This tool performs lightweight, local configuration checks. It does **not** inst
 
 Malformed `package.json` diagnostics use a generic message and never echo parser excerpts or file contents, which may contain private values.
 
-Lockfile detection is intentionally conservative: it reports multiple recognized lockfiles but does not decide which package manager a project should use.
+Lockfile detection is intentionally conservative: it reports multiple competing package-manager lockfiles but does not decide which package manager a project should use. npm-shrinkwrap.json takes precedence over package-lock.json, so that pair is not reported as a conflict.
 
 ## Development
 

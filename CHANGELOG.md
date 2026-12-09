@@ -2,6 +2,7 @@
 
 ## 1.1.1
 
+- Treat npm-shrinkwrap.json as taking precedence over package-lock.json instead of reporting the pair as competing package managers.
 - Prevent JSON parser diagnostics from echoing malformed package.json contents.
 - Add a regression test proving private text is absent from JSON and human-readable reports.
 - Document the diagnostic privacy guarantee.

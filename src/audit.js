@@ -66,9 +66,14 @@ export function auditProject(projectPath = process.cwd()) {
   }
 
   const existingLockfiles = LOCKFILES.filter((name) => fs.existsSync(path.join(root, name)));
-  if (existingLockfiles.length > 1) {
-    findings.push(finding("warning", "MULTIPLE_LOCKFILES", `Found multiple lockfiles: ${existingLockfiles.join(", ")}.`, "Keep the lockfile for the package manager the project actually uses."));
-  } else if (existingLockfiles.length === 0 && (pkg.dependencies || pkg.devDependencies)) {
+  // npm-shrinkwrap.json takes precedence over package-lock.json; they are not
+  // competing package-manager lockfiles when both are present.
+  const effectiveLockfiles = existingLockfiles.filter((name) =>
+    !(name === "package-lock.json" && existingLockfiles.includes("npm-shrinkwrap.json")),
+  );
+  if (effectiveLockfiles.length > 1) {
+    findings.push(finding("warning", "MULTIPLE_LOCKFILES", `Found multiple lockfiles: ${effectiveLockfiles.join(", ")}.`, "Keep the lockfile for the package manager the project actually uses."));
+  } else if (effectiveLockfiles.length === 0 && (pkg.dependencies || pkg.devDependencies)) {
     findings.push(finding("info", "LOCKFILE_MISSING", "Dependencies are declared but no lockfile was found.", "Generate and commit the lockfile for your package manager."));
   }
 
