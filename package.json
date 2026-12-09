@@ -1,14 +1,44 @@
 {
   "name": "node-project-doctor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A zero-dependency CLI for checking Node.js project configuration and repository hygiene.",
   "type": "module",
-  "engines": { "node": ">=20" },
-  "bin": { "node-project-doctor": "./src/cli.js" },
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "node-project-doctor": "./src/cli.js"
+  },
+  "exports": {
+    ".": "./src/audit.js"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
   "scripts": {
     "test": "node --test",
-    "check": "node --check src/audit.js && node --check src/cli.js"
+    "check": "node --check src/audit.js && node --check src/cli.js",
+    "prepublishOnly": "npm test && npm run check"
   },
-  "keywords": ["nodejs", "cli", "developer-tools", "project-audit", "diagnostics"],
+  "keywords": [
+    "nodejs",
+    "cli",
+    "developer-tools",
+    "project-audit",
+    "diagnostics",
+    "repository-hygiene"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sjehd/node-project-doctor.git"
+  },
+  "homepage": "https://github.com/Sjehd/node-project-doctor#readme",
+  "bugs": {
+    "url": "https://github.com/Sjehd/node-project-doctor/issues"
+  },
   "license": "MIT"
 }
