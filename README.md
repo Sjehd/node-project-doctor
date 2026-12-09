@@ -55,6 +55,8 @@ Summary: 0 error(s), 1 warning(s), 0 info item(s).
 
 This tool performs lightweight, local configuration checks. It does **not** install packages, contact registries, inspect Git history, determine whether secrets were committed, or replace dependency vulnerability scanners. A clean report is not a security certification.
 
+Malformed `package.json` diagnostics use a generic message and never echo parser excerpts or file contents, which may contain private values.
+
 Lockfile detection is intentionally conservative: it reports multiple recognized lockfiles but does not decide which package manager a project should use.
 
 ## Development

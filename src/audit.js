@@ -33,12 +33,13 @@ export function auditProject(projectPath = process.cwd()) {
   let pkg;
   try {
     pkg = JSON.parse(packageText);
-  } catch (error) {
+  } catch {
+    // JSON parser messages can include excerpts of the file. Never echo package contents.
     return {
       projectPath: root,
       packageName: null,
       summary: { errors: 1, warnings: 0, info: 0 },
-      findings: [finding("error", "PACKAGE_JSON_INVALID", `package.json is not valid JSON: ${error.message}`, "Fix the JSON syntax and run the audit again.")],
+      findings: [finding("error", "PACKAGE_JSON_INVALID", "package.json is not valid JSON.", "Fix the JSON syntax and run the audit again.")],
     };
   }
 

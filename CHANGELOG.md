@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1
+
+- Prevent JSON parser diagnostics from echoing malformed package.json contents.
+- Add a regression test proving private text is absent from JSON and human-readable reports.
+- Document the diagnostic privacy guarantee.
+
 ## 1.1.0
 
 - Added a stable package export and npm CLI metadata.

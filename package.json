@@ -1,6 +1,6 @@
 {
   "name": "node-project-doctor",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "A zero-dependency CLI for checking Node.js project configuration and repository hygiene.",
   "type": "module",
   "engines": {

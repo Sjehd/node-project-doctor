@@ -31,6 +31,19 @@ test("reports invalid package JSON without throwing", () => {
   try {
     const report = auditProject(root);
     assert.equal(report.findings[0].code, "PACKAGE_JSON_INVALID");
+    assert.equal(report.findings[0].message, "package.json is not valid JSON.");
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("does not echo malformed package contents in reports", () => {
+  const secret = "private-token-value-987";
+  const root = fixture({ "package.json": '{"token":"' + secret + '" invalid}' });
+  try {
+    const report = auditProject(root);
+    assert.doesNotMatch(JSON.stringify(report), /private-token-value-987/);
+    assert.doesNotMatch(formatReport(report), /private-token-value-987/);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
